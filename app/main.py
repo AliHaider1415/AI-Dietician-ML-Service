@@ -1,4 +1,5 @@
 import os
+import uuid
 from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
@@ -6,6 +7,7 @@ from typing import List
 from openai import OpenAI
 import json
 import logging
+import uuid
 
 # Load environment variables from .env file
 load_dotenv()
@@ -277,6 +279,8 @@ def validate_recipe(recipe, ingredients_by_meal):
 @app.post("/generate-recipe")
 async def generate_recipe(request: RecipeRequest):
     try:
+        req_id = str(uuid.uuid4())
+        print("REQUEST ID:", req_id)
         # Extract ingredients from request
         ingredients = request.ingredients
 
